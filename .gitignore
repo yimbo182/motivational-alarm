@@ -1,0 +1,9 @@
+# Archivos de compilación y temporales
+__pycache__/
+*.py[cod]
+*$py.class
+.buildozer/
+bin/
+.ipynb_checkpoints/
+*.spec
+!buildozer.spec

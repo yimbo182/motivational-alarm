@@ -2,14 +2,15 @@ import webbrowser
 from kivy.app import App
 from kivy.clock import Clock
 from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.screenmanager import ScreenManager, Screen
 from kivy.properties import StringProperty, ListProperty
 from kivy.core.window import Window
 from datetime import datetime
 
 # Configurar tamaño de ventana para pruebas (opcional, imita un teléfono)
-Window.size = (360, 640)
+# Window.size = (360, 640)  # Comentado para que se adapte a la pantalla del dispositivo en Android
 
-class AlarmScreen(BoxLayout):
+class AlarmScreen(Screen):
     status_text = StringProperty("Sin alarmas activas")
     alarms = ListProperty([])  # Lista de diccionarios: {'time': (h, m), 'url': url, 'active': True}
     
@@ -91,7 +92,10 @@ class AlarmScreen(BoxLayout):
 
 class AlarmApp(App):
     def build(self):
-        return AlarmScreen()
+        Window.softinput_mode = 'below_target'
+        sm = ScreenManager()
+        sm.add_widget(AlarmScreen(name='main'))
+        return sm
 
 if __name__ == '__main__':
     AlarmApp().run()

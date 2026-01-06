@@ -36,119 +36,120 @@
         on_release: app.root.remove_alarm(root.index) if hasattr(root, 'index') else None
 
 <AlarmScreen>:
-    orientation: 'vertical'
-    padding: '20dp'
-    spacing: '15dp'
-    canvas.before:
-        Color:
-            rgba: 0.05, 0.05, 0.1, 1 # Fondo oscuro elegante
-        Rectangle:
-            pos: self.pos
-            size: self.size
-
-    # Título
-    Label:
-        text: "Despertador Pro"
-        font_size: '32sp'
-        bold: True
-        size_hint_y: None
-        height: '60dp'
-        color: 0.4, 0.8, 1, 1 # Cyan neón
-
-    # Área de Entradas
     BoxLayout:
         orientation: 'vertical'
-        size_hint_y: None
-        height: '180dp'
-        spacing: '10dp'
-        padding: '15dp'
+        padding: '20dp'
+        spacing: '15dp'
         canvas.before:
             Color:
-                rgba: 0.15, 0.15, 0.2, 1
-            RoundedRectangle:
+                rgba: 0.05, 0.05, 0.1, 1 # Fondo oscuro elegante
+            Rectangle:
                 pos: self.pos
                 size: self.size
-                radius: [15]
 
-        BoxLayout:
-            orientation: 'horizontal'
-            spacing: '10dp'
-            
-            TextInput:
-                id: hour_input
-                hint_text: "HH"
-                multiline: False
-                input_filter: 'int'
-                font_size: '24sp'
-                halign: 'center'
-                background_color: 0.1, 0.1, 0.15, 1
-                foreground_color: 1, 1, 1, 1
-                cursor_color: 0.4, 0.8, 1, 1
-                size_hint_x: 0.3
-
-            Label:
-                text: ":"
-                font_size: '24sp'
-                size_hint_x: 0.1
-                color: 1, 1, 1, 1
-
-            TextInput:
-                id: minute_input
-                hint_text: "MM"
-                multiline: False
-                input_filter: 'int'
-                font_size: '24sp'
-                halign: 'center'
-                background_color: 0.1, 0.1, 0.15, 1
-                foreground_color: 1, 1, 1, 1
-                cursor_color: 0.4, 0.8, 1, 1
-                size_hint_x: 0.3
-
-        TextInput:
-            id: url_input
-            hint_text: "URL del Video (Opcional)"
-            multiline: False
-            font_size: '16sp'
-            padding_y: [10, 10]
-            background_color: 0.1, 0.1, 0.15, 1
-            foreground_color: 1, 1, 1, 1
-            cursor_color: 0.4, 0.8, 1, 1
-
-        Button:
-            text: "Añadir Alarma"
-            size_hint_y: None
-            height: '50dp'
-            background_normal: ''
-            background_color: 0.2, 0.6, 1, 1
-            font_size: '18sp'
+        # Título
+        Label:
+            text: "Despertador Pro"
+            font_size: '32sp'
             bold: True
-            on_press: root.add_alarm()
-
-    # Lista de Alarmas
-    Label:
-        text: "Tus Alarmas"
-        size_hint_y: None
-        height: '30dp'
-        font_size: '18sp'
-        color: 0.8, 0.8, 0.8, 1
-        halign: 'left'
-        text_size: self.size
-
-    RecycleView:
-        viewclass: 'AlarmItem'
-        data: [{'time_str': f"{alarm['time'][0]:02d}:{alarm['time'][1]:02d}", 'url_str': alarm['url'], 'index': i} for i, alarm in enumerate(root.alarms)]
-        RecycleBoxLayout:
-            default_size: None, dp(60)
-            default_size_hint: 1, None
             size_hint_y: None
-            height: self.minimum_height
-            orientation: 'vertical'
-            spacing: '10dp'
+            height: '60dp'
+            color: 0.4, 0.8, 1, 1 # Cyan neón
 
-    # Estado
-    Label:
-        text: root.status_text
-        size_hint_y: None
-        height: '40dp'
-        color: 1, 0.5, 0.5, 1
-        font_size: '16sp'
+        # Área de Entradas
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: None
+            height: '180dp'
+            spacing: '10dp'
+            padding: '15dp'
+            canvas.before:
+                Color:
+                    rgba: 0.15, 0.15, 0.2, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15]
+
+            BoxLayout:
+                orientation: 'horizontal'
+                spacing: '10dp'
+                
+                TextInput:
+                    id: hour_input
+                    hint_text: "HH"
+                    multiline: False
+                    input_filter: 'int'
+                    font_size: '24sp'
+                    halign: 'center'
+                    background_color: 0.1, 0.1, 0.15, 1
+                    foreground_color: 1, 1, 1, 1
+                    cursor_color: 0.4, 0.8, 1, 1
+                    size_hint_x: 0.3
+
+                Label:
+                    text: ":"
+                    font_size: '24sp'
+                    size_hint_x: 0.1
+                    color: 1, 1, 1, 1
+
+                TextInput:
+                    id: minute_input
+                    hint_text: "MM"
+                    multiline: False
+                    input_filter: 'int'
+                    font_size: '24sp'
+                    halign: 'center'
+                    background_color: 0.1, 0.1, 0.15, 1
+                    foreground_color: 1, 1, 1, 1
+                    cursor_color: 0.4, 0.8, 1, 1
+                    size_hint_x: 0.3
+
+            TextInput:
+                id: url_input
+                hint_text: "URL del Video (Opcional)"
+                multiline: False
+                font_size: '16sp'
+                padding_y: [10, 10]
+                background_color: 0.1, 0.1, 0.15, 1
+                foreground_color: 1, 1, 1, 1
+                cursor_color: 0.4, 0.8, 1, 1
+
+            Button:
+                text: "Añadir Alarma"
+                size_hint_y: None
+                height: '50dp'
+                background_normal: ''
+                background_color: 0.2, 0.6, 1, 1
+                font_size: '18sp'
+                bold: True
+                on_press: root.add_alarm()
+
+        # Lista de Alarmas
+        Label:
+            text: "Tus Alarmas"
+            size_hint_y: None
+            height: '30dp'
+            font_size: '18sp'
+            color: 0.8, 0.8, 0.8, 1
+            halign: 'left'
+            text_size: self.size
+
+        RecycleView:
+            viewclass: 'AlarmItem'
+            data: [{'time_str': f"{alarm['time'][0]:02d}:{alarm['time'][1]:02d}", 'url_str': alarm['url'], 'index': i} for i, alarm in enumerate(root.alarms)]
+            RecycleBoxLayout:
+                default_size: None, dp(60)
+                default_size_hint: 1, None
+                size_hint_y: None
+                height: self.minimum_height
+                orientation: 'vertical'
+                spacing: '10dp'
+
+        # Estado
+        Label:
+            text: root.status_text
+            size_hint_y: None
+            height: '40dp'
+            color: 1, 0.5, 0.5, 1
+            font_size: '16sp'
